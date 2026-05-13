@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LawY · Customer Relationship Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A4A;--blue:#185FA5;--blue-mid:#378ADD;--blue-l:#E6F1FB;--blue-pale:#F0F7FF;
+  --teal:#0F6E56;--teal-mid:#1D9E75;--teal-l:#E1F5EE;
+  --amber:#854F0B;--amber-l:#FAEEDA;
+  --red:#A32D2D;--red-l:#FCEBEB;
+  --purple:#534AB7;--purple-l:#EEEDFE;
+  --mid:#4A5568;--light:#718096;--xlight:#A0AEC0;
+  --border:#E2E8F0;--bg:#F7F9FC;--white:#fff;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --r:10px;--rl:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--mid);font-size:14px;line-height:1.6;min-height:100vh}
+
+/* ── Header ── */
+.hdr{background:var(--white);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:30px;height:30px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;color:white;font-family:var(--serif);font-size:15px}
+.logo-text{font-family:var(--serif);font-size:17px;color:var(--navy)}
+.logo-sub{font-size:11px;color:var(--light);font-weight:300;margin-left:6px;padding-left:6px;border-left:1px solid var(--border)}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.hdr-meta{font-size:11px;color:var(--light);font-weight:300}
+.hdr-meta strong{color:var(--navy);font-weight:500}
+.new-btn{font-size:12px;font-weight:500;padding:5px 14px;border-radius:8px;border:none;background:var(--blue);color:white;cursor:pointer;font-family:var(--sans);transition:opacity .15s}
+.new-btn:hover{opacity:.85}
+
+/* ── Layout ── */
+.wrap{max-width:980px;margin:0 auto;padding:1.5rem 2rem 4rem}
+
+/* ── Customer selector ── */
+.cust-bar{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:12px 16px}
+.cust-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--light);font-weight:500;white-space:nowrap}
+.cust-select{flex:1;font-size:13px;font-family:var(--sans);color:var(--navy);border:none;background:transparent;outline:none;cursor:pointer;font-weight:500}
+.cust-divider{width:1px;height:24px;background:var(--border)}
+.cust-stage{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--light)}
+.stage-dot{width:8px;height:8px;border-radius:50%;background:var(--xlight)}
+.stage-dot.prospect{background:var(--blue)}
+.stage-dot.trial{background:var(--amber)}
+.stage-dot.onboarding{background:var(--purple)}
+.stage-dot.retained{background:var(--teal)}
+.stage-dot.champion{background:#D4537E}
+.del-btn{font-size:11px;color:var(--light);background:none;border:1px solid var(--border);border-radius:6px;padding:3px 10px;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.del-btn:hover{color:var(--red);border-color:var(--red)}
+
+/* ── Nav tabs ── */
+.tabs{display:flex;gap:0;background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:4px;margin-bottom:1.5rem;width:fit-content}
+.tab{padding:7px 16px;font-size:13px;color:var(--light);cursor:pointer;border-radius:8px;border:none;background:none;font-family:var(--sans);display:flex;align-items:center;gap:6px;transition:all .15s}
+.tab svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab:hover:not(.active){color:var(--navy);background:var(--bg)}
+.tab.active{background:var(--blue);color:white;font-weight:500}
+.panel{display:none}.panel.active{display:block}
+
+/* ── Section titles ── */
+.sec-title{font-family:var(--serif);font-size:20px;color:var(--navy);font-weight:400;letter-spacing:-.3px;margin-bottom:4px}
+.sec-sub{font-size:12px;color:var(--light);font-weight:300;margin-bottom:1.25rem}
+
+/* ── Cards ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:16px 18px;margin-bottom:12px}
+.card-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--light);margin-bottom:12px}
+
+/* ── Grid ── */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.25rem}
+
+/* ── Form fields ── */
+.field{margin-bottom:10px}
+.field label{font-size:11px;font-weight:500;color:var(--light);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;font-size:13px;font-family:var(--sans);color:var(--navy);border:1px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--white);transition:border-color .15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue-mid)}
+.field textarea{resize:vertical;min-height:60px;line-height:1.5}
+.field input::placeholder,.field textarea::placeholder{color:var(--xlight)}
+
+/* ── Metric cards ── */
+.metric{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;text-align:center}
+.metric-num{font-family:var(--serif);font-size:24px;color:var(--blue);display:block;letter-spacing:-.5px;font-weight:400;margin-bottom:2px}
+.metric-num.green{color:var(--teal)}.metric-num.amber{color:var(--amber)}.metric-num.red{color:var(--red)}.metric-num.purple{color:var(--purple)}
+.metric-lbl{font-size:11px;color:var(--light);font-weight:300;line-height:1.3}
+
+/* ── Journey stages ── */
+.journey{display:flex;gap:0;margin-bottom:1.5rem;border-radius:var(--rl);overflow:hidden;border:1px solid var(--border)}
+.j-stage{flex:1;padding:12px 10px;text-align:center;cursor:pointer;background:var(--white);border-right:1px solid var(--border);transition:all .15s;position:relative}
+.j-stage:last-child{border-right:none}
+.j-stage:hover:not(.active){background:var(--bg)}
+.j-stage.active{color:white}
+.j-stage.active.prospect{background:var(--blue)}
+.j-stage.active.trial{background:var(--amber)}
+.j-stage.active.onboarding{background:var(--purple)}
+.j-stage.active.retained{background:var(--teal)}
+.j-stage.active.champion{background:#D4537E}
+.j-stage-name{font-size:12px;font-weight:500;display:block;margin-bottom:2px}
+.j-stage-sub{font-size:10px;opacity:.7}
+.j-done{position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+
+/* ── Playbook cards ── */
+.playbook{display:flex;flex-direction:column;gap:10px}
+.pb-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.pb-header{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;user-select:none}
+.pb-header:hover{background:var(--bg)}
+.pb-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.pb-title{font-size:13px;font-weight:500;color:var(--navy);flex:1}
+.pb-tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px}
+.pb-chevron{font-size:11px;color:var(--xlight);transition:transform .2s;margin-left:4px}
+.pb-card.open .pb-chevron{transform:rotate(90deg)}
+.pb-body{display:none;padding:0 14px 14px;border-top:1px solid var(--border)}
+.pb-card.open .pb-body{display:block}
+.pb-body-inner{padding-top:12px}
+.pb-row{display:grid;grid-template-columns:120px 1fr;gap:8px;margin-bottom:8px;font-size:12.5px}
+.pb-row-lbl{color:var(--xlight);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;padding-top:1px}
+.pb-row-val{color:var(--mid);line-height:1.5}
+.pb-proof{background:var(--blue-l);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--navy);line-height:1.55;margin-top:4px}
+.pb-proof strong{font-weight:500}
+.pb-objection{background:var(--amber-l);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--navy);line-height:1.55;margin-top:8px}
+.pb-objection strong{font-weight:500;color:var(--amber)}
+
+/* ── Talking points ── */
+.tp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:1.25rem}
+.tp-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.tp-card-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tp-icon{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.tp-card-title{font-size:12px;font-weight:500;color:var(--navy)}
+.tp-card-body{font-size:12px;color:var(--mid);line-height:1.55}
+.tp-card-proof{font-size:11px;color:var(--teal);margin-top:6px;font-weight:500}
+
+/* ── Checklist ── */
+.ck-list{display:flex;flex-direction:column;gap:4px}
+.ck-item{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:var(--r);border:1px solid var(--border);background:var(--white);cursor:pointer;transition:all .15s;user-select:none}
+.ck-item:hover{border-color:var(--blue-mid)}
+.ck-item.done{background:var(--bg);opacity:.6}
+.ck-box{width:17px;height:17px;min-width:17px;border-radius:5px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .15s}
+.ck-item.done .ck-box{background:var(--blue);border-color:var(--blue)}
+.ck-chk{display:none}.ck-item.done .ck-chk{display:block}
+.ck-body{flex:1}
+.ck-text{font-size:13px;color:var(--navy);line-height:1.4}
+.ck-item.done .ck-text{text-decoration:line-through;color:var(--light)}
+.ck-tags{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px}
+.tag-rev{background:var(--teal-l);color:var(--teal)}
+.tag-rel{background:var(--blue-l);color:var(--blue)}
+.tag-risk{background:var(--amber-l);color:var(--amber)}
+.tag-action{background:var(--purple-l);color:var(--purple)}
+
+/* ── Progress bar ── */
+.prog-wrap{margin-bottom:1.25rem}
+.prog-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:6px}
+.prog-fill{height:4px;background:var(--blue);border-radius:2px;transition:width .4s}
+.prog-text{font-size:12px;color:var(--light);font-weight:300}
+
+/* ── Callout ── */
+.callout{border-left:3px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:10px 13px;font-size:12.5px;line-height:1.55;margin-bottom:1.25rem;background:var(--blue-pale)}
+.callout strong{font-weight:500;color:var(--navy)}
+.callout.amber{background:var(--amber-l);border-left-color:var(--amber)}
+.callout.green{background:var(--teal-l);border-left-color:var(--teal)}
+.callout.purple{background:var(--purple-l);border-left-color:var(--purple)}
+
+/* ── Score buttons ── */
+.score-item{display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px solid var(--bg)}
+.score-item:last-child{border-bottom:none}
+.score-q{flex:1;font-size:13px;color:var(--navy);line-height:1.4;padding-top:1px}
+.score-opts{display:flex;gap:4px;flex-shrink:0}
+.sc-opt{width:30px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--white);font-size:12px;font-weight:500;cursor:pointer;font-family:var(--sans);color:var(--light);transition:all .15s}
+.sc-opt:hover{border-color:var(--blue-mid);color:var(--blue)}
+.sc-opt.sel-0{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.sc-opt.sel-1{background:var(--amber-l);border-color:var(--amber);color:var(--amber)}
+.sc-opt.sel-2{background:var(--teal-l);border-color:var(--teal);color:var(--teal)}
+.result-block{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:18px 20px;margin-top:1.25rem;display:none}
+.result-num{font-family:var(--serif);font-size:32px;color:var(--blue);font-weight:400;letter-spacing:-1px}
+.result-denom{font-size:14px;color:var(--light)}
+.result-label{font-size:13px;color:var(--navy);margin:6px 0 12px;line-height:1.5}
+.result-bd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--border);padding-top:12px}
+.rb-lbl{font-size:11px;color:var(--light);font-weight:300;margin-bottom:2px}
+.rb-val{font-size:14px;color:var(--navy);font-weight:500}
+
+/* ── Rev map ── */
+.rev-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:14px 16px;margin-bottom:10px;transition:border-color .15s}
+.rev-card:hover{border-color:var(--blue-mid)}
+.rev-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rev-title{font-family:var(--serif);font-size:15px;color:var(--navy);font-weight:400}
+.pri-badge{font-size:10px;font-weight:500;padding:2px 9px;border-radius:10px;text-transform:uppercase}
+.pri-high{background:var(--teal-l);color:var(--teal)}
+.pri-med{background:var(--amber-l);color:var(--amber)}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:8px}
+.rev-lbl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--xlight);margin-bottom:3px}
+.rev-val{font-size:12px;color:var(--navy);line-height:1.4}
+.rev-foot{font-size:12px;color:var(--light);border-top:1px solid var(--border);padding-top:8px;line-height:1.5}
+.rev-foot strong{color:var(--mid);font-weight:500}
+
+/* ── Segment pill filter ── */
+.filter-row{display:flex;gap:6px;margin-bottom:1.25rem;align-items:center;flex-wrap:wrap}
+.fl{font-size:11px;color:var(--light);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.fp{font-size:12px;padding:4px 12px;border-radius:20px;border:1px solid var(--border);background:var(--white);color:var(--mid);cursor:pointer;font-family:var(--sans);transition:all .15s}
+.fp:hover:not(.active){border-color:var(--blue-mid);color:var(--blue)}
+.fp.active{background:var(--navy);color:white;border-color:var(--navy)}
+
+/* ── Phase label ── */
+.phase-lbl{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin:16px 0 7px}
+.phase-lbl:first-child{margin-top:0}
+
+/* ── Customer list ── */
+.cust-list-panel{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-bottom:1.5rem}
+.cust-list-header{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 80px;gap:0;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--bg)}
+.cust-list-header span{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--xlight)}
+.cust-list-row{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 80px;gap:0;padding:11px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s;align-items:center}
+.cust-list-row:last-child{border-bottom:none}
+.cust-list-row:hover{background:var(--blue-pale)}
+.cust-list-row.selected{background:var(--blue-l)}
+.cln-name{font-size:13px;font-weight:500;color:var(--navy)}
+.cln-sub{font-size:11px;color:var(--light);font-weight:300;margin-top:1px}
+.cln-seg{font-size:11px;color:var(--mid)}
+.cln-region{font-size:11px;color:var(--mid)}
+.cln-stage{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500}
+.cln-stage-dot{width:7px;height:7px;border-radius:50%}
+.cln-arrow{font-size:12px;color:var(--xlight);text-align:right}
+.cust-list-empty{padding:32px;text-align:center;color:var(--xlight);font-size:13px}
+.list-summary{display:flex;gap:16px;margin-bottom:1rem;flex-wrap:wrap}
+.ls-item{font-size:12px;color:var(--light);display:flex;align-items:center;gap:5px}
+.ls-dot{width:8px;height:8px;border-radius:50%}
+.ls-count{font-weight:500;color:var(--navy)}
+.list-search{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.list-search input{flex:1;font-size:13px;font-family:var(--sans);color:var(--navy);border:1px solid var(--border);border-radius:8px;padding:7px 12px;background:var(--white)}
+.list-search input:focus{outline:none;border-color:var(--blue-mid)}
+.list-toggle{font-size:12px;color:var(--blue);background:none;border:none;cursor:pointer;font-family:var(--sans);padding:0;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.list-toggle:hover{text-decoration:underline}
+
+/* ── Footer ── */
+.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.footer-l{font-size:11px;color:var(--light);font-weight:300;line-height:1.6}
+.footer-l strong{color:var(--mid);font-weight:400}
+.rst-btn{font-size:12px;color:var(--light);background:none;border:1px solid var(--border);border-radius:6px;padding:5px 12px;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.rst-btn:hover{color:var(--red);border-color:var(--red)}
+
+/* ── Modal ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--white);border-radius:var(--rl);padding:24px;width:420px;max-width:90vw}
+.modal h3{font-family:var(--serif);font-size:20px;color:var(--navy);margin-bottom:16px}
+.modal-actions{display:flex;gap:8px;margin-top:20px;justify-content:flex-end}
+.btn-primary{font-size:13px;font-weight:500;padding:8px 18px;border-radius:8px;border:none;background:var(--blue);color:white;cursor:pointer;font-family:var(--sans)}
+.btn-secondary{font-size:13px;padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:var(--white);color:var(--mid);cursor:pointer;font-family:var(--sans)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">
+    <div class="logo-mark">L</div>
+    <span class="logo-text">LawY</span>
+    <span class="logo-sub">Sales &amp; relationship toolkit</span>
+  </div>
+  <div class="hdr-right">
+    <span class="hdr-meta">Prepared by <strong>Virginie Wu Andersen</strong> · May 2026</span>
+    <button class="new-btn" onclick="openNewModal()">+ New customer</button>
+  </div>
+</header>
+
+<!-- New customer modal -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3>Add new customer</h3>
+    <div class="field"><label>Organisation name</label><input type="text" id="new-org" placeholder="e.g. Smith Family Law"></div>
+    <div class="field"><label>Contact name</label><input type="text" id="new-contact" placeholder="e.g. Jane Smith"></div>
+    <div class="field"><label>Segment</label>
+      <select id="new-seg">
+        <option value="firm">Small firm (2–15 lawyers)</option>
+        <option value="solo">Solo practitioner</option>
+        <option value="inhouse">In-house legal team</option>
+        <option value="adjacent">Adjacent (agent / conveyancer)</option>
+      </select>
+    </div>
+    <div class="field"><label>Region</label>
+      <select id="new-region">
+        <option>AU</option><option>NZ</option><option>UK</option><option>IE</option><option>US</option><option>CA</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="createCustomer()">Create record</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- Customer list + selector -->
+  <div id="list-section">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <div>
+        <div style="font-family:var(--serif);font-size:20px;color:var(--navy);font-weight:400;letter-spacing:-.3px">All customers &amp; prospects</div>
+        <div style="font-size:12px;color:var(--light);font-weight:300;margin-top:2px">Click any row to open that record</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="list-summary" id="list-summary"></div>
+        <button class="new-btn" onclick="openNewModal()">+ New customer</button>
+      </div>
+    </div>
+    <div class="list-search">
+      <input type="text" id="list-search" placeholder="Search by name, contact, or practice area…" oninput="renderList()">
+      <button class="list-toggle" onclick="toggleListSort()" id="sort-btn">↕ Sort: A–Z</button>
+    </div>
+    <div class="cust-list-panel">
+      <div class="cust-list-header">
+        <span>Organisation / contact</span>
+        <span>Segment</span>
+        <span>Region</span>
+        <span>Stage</span>
+        <span></span>
+      </div>
+      <div id="cust-list-rows"></div>
+    </div>
+  </div>
+
+  <!-- Active customer bar (shown when a record is open) -->
+  <div id="cust-bar" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+      <button onclick="backToList()" style="font-size:12px;color:var(--blue);background:none;border:none;cursor:pointer;font-family:var(--sans);display:flex;align-items:center;gap:4px;padding:0">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        All customers
+      </button>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="cust-stage" id="cust-stage-indicator"><span class="stage-dot" id="cust-dot"></span><span id="cust-stage-txt">—</span></div>
+        <div style="width:1px;height:20px;background:var(--border)"></div>
+        <button class="del-btn" onclick="deleteCustomer()">Delete record</button>
+      </div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:12px 16px;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px">
+      <div style="font-family:var(--serif);font-size:18px;color:var(--navy);font-weight:400" id="cust-bar-name">—</div>
+      <div style="width:1px;height:18px;background:var(--border)"></div>
+      <div style="font-size:12px;color:var(--light)" id="cust-bar-meta">—</div>
+    </div>
+  </div>
+
+  <div id="tabs-and-panels" style="display:none">
+  <!-- Nav tabs -->
+  <div class="tabs">
+    <button class="tab active" data-tab="profile" onclick="switchTab('profile')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Customer profile
+    </button>
+    <button class="tab" data-tab="journey" onclick="switchTab('journey')">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Journey &amp; playbook
+    </button>
+    <button class="tab" data-tab="health" onclick="switchTab('health')">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Health &amp; expansion
+    </button>
+    <button class="tab" data-tab="revenue" onclick="switchTab('revenue')">
+      <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      Revenue levers
+    </button>
+  </div>
+
+  <!-- ══════════════════ TAB 1: CUSTOMER PROFILE ══════════════════ -->
+  <div id="tab-profile" class="panel active">
+    <p class="sec-title">Customer profile</p>
+    <p class="sec-sub">Capture what you know. Every field feeds the playbook and health tracker.</p>
+
+    <div class="grid2" style="margin-bottom:12px">
+      <div class="card">
+        <div class="card-title">Organisation</div>
+        <div class="field"><label>Organisation</label><input type="text" id="p-org" oninput="saveField('org',this.value)" placeholder="Firm or company name"></div>
+        <div class="field"><label>Primary contact</label><input type="text" id="p-contact" oninput="saveField('contact',this.value)" placeholder="Name"></div>
+        <div class="field"><label>Role / title</label><input type="text" id="p-role" oninput="saveField('role',this.value)" placeholder="e.g. Managing Partner, GC"></div>
+        <div class="field"><label>Email</label><input type="email" id="p-email" oninput="saveField('email',this.value)" placeholder="contact@firm.com"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Classification</div>
+        <div class="field"><label>Segment</label>
+          <select id="p-seg" onchange="saveField('seg',this.value);updateSegmentUI()">
+            <option value="firm">Small firm (2–15 lawyers)</option>
+            <option value="solo">Solo practitioner</option>
+            <option value="inhouse">In-house legal team</option>
+            <option value="adjacent">Adjacent (agent / conveyancer)</option>
+          </select>
+        </div>
+        <div class="field"><label>Region</label>
+          <select id="p-region" onchange="saveField('region',this.value)">
+            <option>AU</option><option>NZ</option><option>UK</option><option>IE</option><option>US</option><option>CA</option>
+          </select>
+        </div>
+        <div class="field"><label>Practice area(s)</label><input type="text" id="p-practice" oninput="saveField('practice',this.value)" placeholder="e.g. Family, Property, Employment"></div>
+        <div class="field"><label>Lawyer count</label><input type="number" id="p-size" oninput="saveField('size',this.value)" placeholder="Number of lawyers"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-title">Intelligence — what we know before first contact</div>
+      <div class="grid2">
+        <div class="field"><label>Current AI tools (if any)</label><input type="text" id="p-tools" oninput="saveField('tools',this.value)" placeholder="e.g. ChatGPT, none, Copilot"></div>
+        <div class="field"><label>How they came to us</label>
+          <select id="p-source" onchange="saveField('source',this.value)">
+            <option value="">— select —</option>
+            <option>LEAP integration (embedded user)</option>
+            <option>Smokeball integration</option>
+            <option>Direct sign-up (standalone)</option>
+            <option>Referral from existing customer</option>
+            <option>Conference / event</option>
+            <option>LinkedIn / social</option>
+            <option>Cold outreach</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Key pain point (in their words)</label><input type="text" id="p-pain" oninput="saveField('pain',this.value)" placeholder="What are they trying to solve?"></div>
+        <div class="field"><label>Budget signal</label>
+          <select id="p-budget" onchange="saveField('budget',this.value)">
+            <option value="">— unknown —</option>
+            <option>Price-sensitive — needs ROI case</option>
+            <option>Comfortable — sees value in AI</option>
+            <option>Constrained — needs IT/CFO approval</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Notes</label><textarea id="p-notes" oninput="saveField('notes',this.value)" placeholder="Anything else relevant — tone of first call, objections raised, internal dynamics..."></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">LawY fit — competitive talking points for this customer</div>
+      <div class="tp-grid" id="tp-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TAB 2: JOURNEY & PLAYBOOK ══════════════════ -->
+  <div id="tab-journey" class="panel">
+    <p class="sec-title">Customer journey &amp; playbook</p>
+    <p class="sec-sub">Track where this customer is. Each stage has embedded talking points, objection handling, and actions.</p>
+
+    <div class="journey" id="journey-stages">
+      <div class="j-stage prospect" data-stage="prospect" onclick="setStage('prospect')">
+        <span class="j-stage-name">Prospect</span>
+        <span class="j-stage-sub">First contact</span>
+      </div>
+      <div class="j-stage trial" data-stage="trial" onclick="setStage('trial')">
+        <span class="j-stage-name">Trial</span>
+        <span class="j-stage-sub">Signed up</span>
+      </div>
+      <div class="j-stage onboarding" data-stage="onboarding" onclick="setStage('onboarding')">
+        <span class="j-stage-name">Onboarding</span>
+        <span class="j-stage-sub">Days 1–30</span>
+      </div>
+      <div class="j-stage retained" data-stage="retained" onclick="setStage('retained')">
+        <span class="j-stage-name">Retained</span>
+        <span class="j-stage-sub">Embedded user</span>
+      </div>
+      <div class="j-stage champion" data-stage="champion" onclick="setStage('champion')">
+        <span class="j-stage-name">Champion</span>
+        <span class="j-stage-sub">Advocate</span>
+      </div>
+    </div>
+
+    <div id="stage-content"></div>
+  </div>
+
+  <!-- ══════════════════ TAB 3: HEALTH & EXPANSION ══════════════════ -->
+  <div id="tab-health" class="panel">
+    <p class="sec-title">Health &amp; expansion readiness</p>
+    <p class="sec-sub">Run this at 30, 60, and 90 days. Score each signal. The result tells you whether to accelerate, sustain, or intervene.</p>
+
+    <div class="grid4" id="health-metrics">
+      <div class="metric"><span class="metric-num" id="h-score">—</span><span class="metric-lbl">Health score</span></div>
+      <div class="metric"><span class="metric-num green" id="h-green">—</span><span class="metric-lbl">Strong signals</span></div>
+      <div class="metric"><span class="metric-num amber" id="h-amber">—</span><span class="metric-lbl">Developing</span></div>
+      <div class="metric"><span class="metric-num red" id="h-red">—</span><span class="metric-lbl">Gaps</span></div>
+    </div>
+
+    <div class="filter-row">
+      <span class="fl">Profile</span>
+      <button class="fp active" onclick="setHealthProfile('firm',this)">Small firm</button>
+      <button class="fp" onclick="setHealthProfile('solo',this)">Solo</button>
+      <button class="fp" onclick="setHealthProfile('inhouse',this)">In-house</button>
+      <span style="margin-left:auto;font-size:11px;color:var(--light);font-weight:300">0 = no &nbsp;·&nbsp; 1 = partly &nbsp;·&nbsp; 2 = yes</span>
+    </div>
+
+    <div id="health-body"></div>
+
+    <div class="result-block" id="health-result">
+      <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px">
+        <span class="result-num" id="hr-score"></span>
+        <span class="result-denom" id="hr-max"></span>
+        <span style="font-size:13px;color:var(--light);margin-left:4px" id="hr-pct"></span>
+      </div>
+      <div class="result-label" id="hr-label"></div>
+      <div class="result-bd" id="hr-bd"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TAB 4: REVENUE LEVERS ══════════════════ -->
+  <div id="tab-revenue" class="panel">
+    <p class="sec-title">Revenue levers</p>
+    <p class="sec-sub">Every lever mapped to a trigger signal and a concrete action. Highest-priority levers have the lowest acquisition cost.</p>
+
+    <div class="filter-row">
+      <span class="fl">Priority</span>
+      <button class="fp active" onclick="setRevF('all',this)">All</button>
+      <button class="fp" onclick="setRevF('high',this)">High</button>
+      <button class="fp" onclick="setRevF('med',this)">Medium</button>
+    </div>
+
+    <div id="rev-list"></div>
+  </div>
+
+  </div><!-- end tabs-and-panels -->
+
+  <div class="footer">
+    <div class="footer-l"><strong>Virginie Wu Andersen</strong> · wuvirginie@gmail.com · +61 410 125 909<br>LawY Sales &amp; Relationship Toolkit · Confidential draft · May 2026</div>
+    <button class="rst-btn" onclick="resetAll()">Reset all data</button>
+  </div>
+</div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+
+const TALKING_POINTS = [
+  {id:"tp1",icon:"⚖️",color:["#E6F1FB","#185FA5"],title:"Built by lawyers, for lawyers",body:"Over half the LawY team are lawyers who have practised in the same firms and in-house teams their customers work in today. The product is shaped by people who understand professional liability, billable pressure, and the rigour legal work demands — not engineers guessing at what lawyers need.",proof:"Ask: 'How many of your team have practised law?' — the answer differentiates LawY from every generic AI tool."},
+  {id:"tp2",icon:"🔍",color:["#E1F5EE","#0F6E56"],title:"Verified research — the trust answer",body:"LawY is the only legal AI that pairs AI research with human verification by a qualified local lawyer. The double-blind Verifier panel means lawyers can rely on research without taking the professional risk of unverified AI output.",proof:"Proof point: accuracy benchmarks published publicly for AU and UK at lawy.ai/accuracy — independent, not self-published."},
+  {id:"tp3",icon:"🛡️",color:["#FCEBEB","#A32D2D"],title:"Privacy-by-design — the procurement answer",body:"Zero-data retention. LawY never trains on customer data — contractually, not just in a privacy policy. The Verifier system is double-blind. Your queries never leave your control.",proof:"For in-house teams: 'We have a Trust Centre at trust.lawy.ai and a DPA on request — most IT sign-offs take under a week.'"},
+  {id:"tp4",icon:"💡",color:["#FAEEDA","#854F0B"],title:"$89/month — the access answer",body:"Harvey and Legora charge $1,000+ per seat. LawY gives a sole practitioner or small firm access to the same quality of AI-powered legal research for $89/month, with no lock-in and no IT implementation required.",proof:"ROI framing: a lawyer billing $350/hour who saves 2 hours per week recovers the subscription cost in under 15 minutes of work."},
+  {id:"tp5",icon:"🔗",color:["#EEEDFE","#534AB7"],title:"Embedded in the tools they already use",body:"Works with Google Drive, OneDrive, Dropbox out of the box. Embedded in LEAP and Smokeball — the dominant practice management systems in AU and NZ. No migration, no new workflow, no IT project.",proof:"For LEAP users: 'You may already be using LawY — the standalone subscription unlocks the full suite.'"},
+  {id:"tp6",icon:"🌏",color:["#E1F5EE","#0F6E56"],title:"Built for AU/NZ/UK/IE law — not US-first",body:"LawY is built around the legal systems its customers actually practise in. Full coverage across AU, NZ, UK, and IE. The knowledge base reflects local case law, statutes, and practice norms — not US defaults repurposed for other markets.",proof:"Test in the demo: ask a jurisdiction-specific question you already know the answer to. The accuracy is the differentiator."}
+];
+
+const STAGE_PLAYBOOK = {
+  prospect:{
+    color:"#185FA5",label:"Prospect",
+    intro:"First contact stage. Your goal is to qualify the fit quickly and open a conversation — not to pitch. Listen more than you speak.",
+    actions:[
+      {title:"Qualify segment and pain point",icon:"🎯",tag:"Qualify",color:["#E6F1FB","#185FA5"],
+        what:"Confirm: small firm, solo, or in-house? How many lawyers? What practice area? Are they currently using any AI tools?",
+        lead:"'What's taking the most time in your week that you wish you could automate?'",
+        proof:"LawY is purpose-built for exactly this market — lawyers who can't access Harvey or Legora but need the same quality of AI assistance.",
+        objection:"'We're already using ChatGPT.' → ChatGPT is general-purpose. LawY is purpose-built for legal — jurisdiction-specific, verified by qualified lawyers, with zero-data retention. Ask if they'd trust a ChatGPT answer in client advice without checking it themselves."},
+      {title:"Identify the trust barrier",icon:"🔐",tag:"Trust",color:["#FCEBEB","#A32D2D"],
+        what:"Most lawyers are interested in AI but worried about hallucinations, professional liability, and data confidentiality.",
+        lead:"'What would need to be true for you to feel confident using AI in client work?'",
+        proof:"The Verifier system directly addresses professional liability: AI gives a first answer, a qualified local lawyer reviews and verifies it. The risk is managed, not ignored.",
+        objection:"'What if it gets it wrong?' → 'That's exactly why we built the Verifier system. You're not relying on AI alone — you're using AI plus a qualified lawyer's review. And accuracy benchmarks are published publicly.'"},
+      {title:"Book the demo on a real document",icon:"📋",tag:"Action",color:["#EEEDFE","#534AB7"],
+        what:"Don't do a generic demo. Ask them to send a document or a research question they already know the answer to.",
+        lead:"'Our best demos use your actual documents. Can you send me a research question or contract you worked on recently? I'll show you what LawY does with it.'",
+        proof:"This approach builds credibility immediately — the prospect sees their own work improved, not a curated vendor demo.",
+        objection:"'I don't have time for a demo.' → 'It takes 15 minutes and I'll show you on your own document. If it saves you an hour a week, the ROI calculates itself.'"}
+    ],
+    checks:["Research the firm/team before first contact — practice area, size, jurisdiction, any public mentions of AI",
+      "Identify whether they are a LEAP or Smokeball user — this changes the conversation entirely",
+      "Prepare a practice-area specific example from their jurisdiction for the first contact",
+      "Confirm the decision-maker — is it the same person who will use the product?",
+      "Note any existing AI tools they use and prepare the differentiation response"]
+  },
+  trial:{
+    color:"#854F0B",label:"Trial / sign-up",
+    intro:"They've signed up. The clock is running. The first week is the highest-risk period — most churn happens before the second session. Your job is to ensure they get a 'this saved me time' moment in the first 48 hours.",
+    actions:[
+      {title:"Welcome and guide the first session",icon:"🚀",tag:"Onboarding",color:["#E6F1FB","#185FA5"],
+        what:"Send a personal welcome email within 24 hours. Include one specific prompt relevant to their practice area. Don't send generic onboarding copy.",
+        lead:"'Here's the one prompt I'd start with for [family law / property / employment] — paste it into LawY and try it on a matter you're working on now.'",
+        proof:"Lawyers who complete a task relevant to their actual practice in the first session are 3× more likely to return within 7 days.",
+        objection:"'I haven't had time to try it yet.' → 'I'll make it easy — send me a research question you need answered this week and I'll walk you through it with you.'"},
+      {title:"Introduce the Verifier — proactively",icon:"✅",tag:"Trust",color:["#E1F5EE","#0F6E56"],
+        what:"Don't wait for them to find it. The Verifier is LawY's biggest differentiator and most lawyers miss it in the first week.",
+        lead:"'Before you use a research answer for client work, try the Verify button — a qualified [AU/NZ/UK/IE] lawyer will review and confirm the answer within [timeframe]. It's included in your subscription.'",
+        proof:"The first verified answer is the inflection point. Lawyers who verify once almost always verify again — it becomes part of the workflow.",
+        objection:"'I don't need someone else to check AI output.' → 'It's not about checking — it's about professional confidence. The Verifier signs off so you can act on the answer without a second-guess.'"},
+      {title:"Identify LEAP conversion opportunity",icon:"🔗",tag:"Revenue",color:["#EEEDFE","#534AB7"],
+        what:"If they signed up through LEAP or Smokeball, they may not know what the standalone subscription adds. If they're a new direct sign-up, ask how they found LawY.",
+        lead:"'Are you also using LawY through LEAP? The standalone subscription unlocks drafting, contract intelligence, and the full prompt library — features not available through the integration.'",
+        proof:"LEAP-embedded users who convert to standalone have the highest retention rate — they already trust the product.",
+        objection:"'I thought I already had LawY through LEAP.' → 'You have the research feature. The standalone subscription adds drafting, document analysis, contract review, and 200+ legal prompts.'"}
+    ],
+    checks:["Send personal welcome email within 24h — include one practice-area specific prompt",
+      "Confirm they completed their first research query — check in if not",
+      "Introduce the Verifier feature explicitly — don't assume they found it",
+      "Ask: 'What's the first matter you'll use LawY on?' — anchor to real work",
+      "Flag if they came through LEAP/Smokeball — begin conversion conversation",
+      "Set a 7-day return check — if no second session, trigger re-engagement immediately"]
+  },
+  onboarding:{
+    color:"#534AB7",label:"Onboarding",
+    intro:"Days 1–60. The goal is embedded daily use — not just occasional logins. Expand the tool surface area, identify the champion, and start building the commercial relationship.",
+    actions:[
+      {title:"Expand beyond research",icon:"📝",tag:"Adoption",color:["#EEEDFE","#534AB7"],
+        what:"Most lawyers start with research. Introduce drafting prompts and document analysis once they've had 3+ research sessions.",
+        lead:"'Now that you've used the research tool, try this drafting prompt — it'll generate a first draft of [specific document type] in under 2 minutes.'",
+        proof:"Users who access 2+ features in the first 30 days have 80% lower churn than single-feature users.",
+        objection:"'I don't trust AI-generated drafts for client work.' → 'Neither do we — that's why LawY generates a first draft for you to review and refine, not a final document to send. Think of it as a starting point, not a finished product.'"},
+      {title:"Identify the internal champion",icon:"⭐",tag:"Relationship",color:["#E1F5EE","#0F6E56"],
+        what:"In every firm or team, there is one person who will become LawY's internal advocate. Find them and support them.",
+        lead:"'Is anyone else in the firm asking about LawY? I'd love to give them a 15-minute intro session — no obligation, just to show them what you're using.'",
+        proof:"Champions drive seat expansion, case studies, and referrals. Supporting them is the highest-ROI relationship investment.",
+        objection:"'I'm the only one interested.' → 'That's fine — you'll be the expert when they come to you. In the meantime, here's how to show them what you've been doing with it.'"},
+      {title:"ROI conversation — make it concrete",icon:"💰",tag:"Revenue",color:["#FAEEDA","#854F0B"],
+        what:"Calculate the time saved vs the subscription cost. Make it specific to their billing rate and practice area.",
+        lead:"'If LawY saves you 2 hours of research per week and you bill at $[X]/hour, you're recovering the subscription cost in [Y] minutes of client time. Want me to run the calculation for your rate?'",
+        proof:"Concrete ROI framing is the most effective retention tool for price-sensitive segments. Do this before the first billing cycle.",
+        objection:"'I'm not sure it's worth $89/month yet.' → 'Let's find out — what tasks have you used it for so far? I can show you what the time saving adds up to.'"}
+    ],
+    checks:["Run a 30-day check-in — structured conversation, use the health tracker (Tab 3)",
+      "Confirm they've used at least 2 features — research + drafting or analysis",
+      "Identify the champion candidate: 5+ sessions, 1+ verification, positive signal",
+      "Model the ROI with their billing rate before the next billing cycle",
+      "For in-house teams: begin IT security sign-off process if not started",
+      "Flag seat expansion opportunity if another lawyer has expressed interest",
+      "For solo practitioners: if admitted with 5+ years PQE, share information about the Verifier panel — it's an application-based programme, not an open invitation"]
+  },
+  retained:{
+    color:"#0F6E56",label:"Retained",
+    intro:"They're embedded. LawY is part of their workflow. Now the job is to protect the relationship, grow the account, and surface expansion opportunities.",
+    actions:[
+      {title:"Protect retention proactively",icon:"🔒",tag:"Retention",color:["#E1F5EE","#0F6E56"],
+        what:"Watch the usage signals. A drop in session frequency or verification rate is an early churn signal — act before the renewal conversation.",
+        lead:"'I noticed you haven't logged in for [X days] — is there anything getting in the way? I can jump on a call and show you a new feature that might be relevant to [their practice area].'",
+        proof:"Proactive outreach at the first churn signal saves 60%+ of at-risk accounts. Waiting for the renewal conversation is too late.",
+        objection:"'I've been busy.' → 'Completely understand — that's actually when LawY saves the most time. Here's one specific thing to try next time you're on a deadline: [practice-area specific prompt].'"},
+      {title:"Seat expansion — timing is everything",icon:"👥",tag:"Revenue",color:["#FAEEDA","#854F0B"],
+        what:"The right time to have the seat expansion conversation is when the champion mentions a colleague's interest — not when you're trying to hit a target.",
+        lead:"'You mentioned [colleague] was asking about it — would it be useful to give them a 10-minute intro? It's the same subscription, one click to add a seat.'",
+        proof:"Accounts that expand within 90 days have 2× the lifetime value of single-seat retained accounts.",
+        objection:"'We'd have to check the budget.' → 'At $89/seat, the ROI conversation is pretty quick — if it saves them one hour of research per week, it pays for itself in their first billable session.'"},
+      {title:"Deepen the relationship",icon:"🤝",tag:"Relationship",color:["#E6F1FB","#185FA5"],
+        what:"Retained customers who have a personal relationship with LawY are far less likely to churn, even if a competitor launches. Regular touchpoints matter.",
+        lead:"'We're running a webinar for [practice area] lawyers next month — I'd love to invite you and a colleague. It's a good opportunity to see what other firms are doing with LawY.'",
+        proof:"Customers who attend a LawY event or webinar within their first 6 months have the highest renewal rate of any segment.",
+        objection:"'I don't have time for webinars.' → 'It's recorded — I'll send you the 10-minute highlight and a prompt pack that comes out of it.'"}
+    ],
+    checks:["Check session frequency monthly — flag any account inactive for 10+ days",
+      "Confirm renewal intent 45 days before the next billing cycle — don't wait",
+      "Seat expansion: is there another lawyer in the firm or team who could benefit?",
+      "Verifier panel: is the customer an admitted practitioner with 5+ years PQE? If so, share the Verifier programme information — it's application-based, eligibility details at lawy.ai/verifiers",
+      "Product feedback: what is this customer telling us about what's missing or frustrating?",
+      "Referral: has this customer mentioned LawY to another firm or in-house team?"]
+  },
+  champion:{
+    color:"#D4537E",label:"Champion",
+    intro:"They're an advocate. They talk about LawY to other lawyers. This relationship compounds — every champion drives 3–5 qualified introductions. Invest in them accordingly.",
+    actions:[
+      {title:"Case study — make it easy for them",icon:"📖",tag:"Relationship",color:["#FBEAF0","#D4537E"],
+        what:"Champions are willing to share their experience but rarely have time to write it up. Offer to draft the case study yourself and have them review and approve.",
+        lead:"'I'd love to share your story with other [family law / property / in-house] teams who are evaluating LawY. Could I draft a short case study based on what you've told me, and send it to you for a quick review?'",
+        proof:"Case studies from real practitioners in the same segment are the highest-converting sales asset for small firms and in-house teams.",
+        objection:"'I don't want to be public.' → 'We can keep it anonymous — [firm type] in [region], with the outcomes but without your name. The story is what converts, not the logo.'"},
+      {title:"Referral programme — formalise it",icon:"🔁",tag:"Revenue",color:["#E1F5EE","#0F6E56"],
+        what:"Champions are already referring informally. Give them a structure, a direct contact, and a reason to make introductions deliberately.",
+        lead:"'You've already mentioned us to a couple of people — I want to make that easy for you. Here's a direct link you can share, and I'll make sure any introduction you make gets looked after personally.'",
+        proof:"Referral introductions from champions convert at 40%+ vs 8% for cold outreach. The personal endorsement does the selling.",
+        objection:"'I don't want to push a product on people.' → 'You don't have to — just share your own experience. If they ask, you can point them to us. That's all.'"},
+      {title:"Connect to the LawY leadership team",icon:"🌟",tag:"Relationship",color:["#FAEEDA","#854F0B"],
+        what:"Champions who feel personally connected to the LawY leadership team are the most loyal and most vocal advocates. A direct introduction to someone senior at LawY matters.",
+        lead:"'I'd love to connect you with someone from the LawY leadership team — they'd genuinely value hearing how you're using LawY in [practice area]. Any product feedback you have goes directly to the people building it.'",
+        proof:"This is a relationship business. A direct connection to LawY leadership turns a satisfied customer into a long-term partner who feels invested in the product.",
+        objection:"'I don't need to speak to the team.' → 'Fair — but they'd find it useful, and it means your feedback shapes what gets built next. It's a 20-minute call, not a sales meeting.'"}
+    ],
+    checks:["Co-create the case study — draft it yourself and send for approval",
+      "Formalise the referral relationship with a direct contact and tracking",
+      "Introduce to the LawY leadership team — not a sales call, a relationship investment",
+      "Verifier panel: if admitted with 5+ years PQE and active, share the Verifier programme — application details at lawy.ai/verifiers. Can they be featured publicly?",
+      "LinkedIn: has the champion posted about LawY? Support and amplify if so",
+      "Annual review: what does this customer need in the next 12 months? Map to the roadmap"]
+  }
+};
+
+const HEALTH_DATA = {
+  firm:[
+    {section:"Usage signals",qs:["Has the subscriber had 5+ sessions in the last 30 days?","Have they submitted at least one verification request?","Have they accessed more than one feature — e.g. research + drafting or analysis?"]},
+    {section:"Trust and confidence",qs:["Do they reference LawY output in their actual client work (not just testing)?","Have they described LawY positively to someone inside or outside the firm?","Do they understand what the Verifier does and when to use it?"]},
+    {section:"Commercial signals",qs:["Has another lawyer in the firm expressed interest in using LawY?","Have they mentioned the time savings unprompted — without you asking?","Are there signs they would miss LawY if the subscription lapsed?"]}
+  ],
+  solo:[
+    {section:"Usage signals",qs:["Did they return within 7 days of signing up?","Have they used LawY on a real matter — not just a test query?","Have they submitted at least one verification request?"]},
+    {section:"Trust and confidence",qs:["Have they saved or reused any LawY-generated output?","Do they refer to LawY as part of their workflow — not just a tool they're trying?","Have they mentioned LawY to another practitioner?"]},
+    {section:"Commercial signals",qs:["Are they an admitted practitioner with 5+ years PQE — potentially eligible for the Verifier programme?","Have they asked about features they don't yet have access to?","Would they recommend LawY if asked by a colleague?"]}
+  ],
+  inhouse:[
+    {section:"Procurement and adoption",qs:["Has IT completed security review and sign-off?","Are 2+ team members using LawY on real matters?","Has the team received at least one structured training session?"]},
+    {section:"Strategic value",qs:["Has the team identified 2+ workflows where LawY reduces external counsel spend?","Has the GC or legal ops lead referenced LawY in a business or budget conversation?","Is there a designated internal champion actively promoting LawY?"]},
+    {section:"Commercial signals",qs:["Has the team asked about adding seats or expanding to another department?","Has the GC or champion expressed satisfaction unprompted?","Would the team renew without prompting if the subscription came up?"]}
+  ]
+};
+
+const RESULT_LABELS = [
+  {min:0,max:35,text:"Intervention required — contact this customer immediately. Identify the friction point before you lose them."},
+  {min:36,max:55,text:"Early stage — continue active onboarding support. Commercial conversations are premature."},
+  {min:56,max:75,text:"Developing well — address the lowest-scoring section in your next touchpoint."},
+  {min:76,max:100,text:"Strong — ready for expansion conversation and champion programme."}
+];
+
+const REV_DATA = [
+  {title:"LEAP-to-standalone conversion",priority:"high",trigger:"LEAP/Smokeball embedded user with active research usage, no direct subscription.",action:"Personal outreach — lead with what standalone unlocks: drafting, contract intelligence, 200+ prompts. Not available through the integration.",segment:"All LEAP/Smokeball users",arr:"$89/user/month · zero acquisition cost",note:"Trust already established. This is the highest-return outreach in the business."},
+  {title:"Seat expansion within firms",priority:"high",trigger:"Champion identifies. Another lawyer in the same firm expresses interest or asks to see LawY.",action:"Offer a 10-minute intro for the colleague. Make adding a seat one-click — no new account, same billing.",segment:"Small firms (2–15 lawyers)",arr:"$89 × each additional seat/month",note:"The original subscriber has done the selling. Your job is enablement."},
+  {title:"Verifier programme referral",priority:"high",trigger:"Admitted practitioner with 5+ years PQE, 5+ active sessions, at least one verification submitted. Senior, experienced, engaged.",action:"Share information about the Verifier programme — not a direct invitation, it's application-based. Direct them to lawy.ai/verifiers. Frame it as a revenue stream at their hourly rate, with the added benefit of shaping legal AI.",segment:"Solo practitioners and experienced small firm lawyers",arr:"Converts subscription cost into net income — eliminates churn risk for this segment",note:"The strongest retention signal available. Verifiers are invested in the product. Eligibility requires minimum 5 years PQE and a separate application."},
+  {title:"In-house team expansion",priority:"med",trigger:"GC references LawY positively. IT sign-off completed. Initial user has demonstrated ROI internally.",action:"Multi-seat proposal. Present ROI model — hours saved × effective rate. Provide the security one-pager for procurement.",segment:"In-house legal teams",arr:"$89 × full team size/month · highest ACV per account",note:"Longer cycle but highest lifetime value."},
+  {title:"Adjacent market",priority:"med",trigger:"Enquiry from migration agent, conveyancer, or licensed paralegal. Referral from existing customer.",action:"Position as a peer tool for legally adjacent work — not a lawyer tool. Develop segment-specific prompts.",segment:"Migration agents, conveyancers, paralegals",arr:"$89/user/month · new segment at minimal acquisition cost",note:"No Harvey or Legora option exists for this segment at any price."},
+  {title:"Champion referral",priority:"med",trigger:"90+ days active, 10+ sessions, positive NPS signal, has mentioned LawY to a third party.",action:"Co-create case study. Formalise referral relationship with a direct contact. Connect to the LawY leadership team for a product conversation.",segment:"Champions across all segments",arr:"Each case study drives 3–5 qualified introductions at 40%+ conversion",note:"The compounding lever. Invest in this relationship."}
+];
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let state = JSON.parse(localStorage.getItem('lawy_crm') || '{"customers":{}}');
+let currentCust = null;
+let currentStageKey = 'prospect';
+let currentHealthProfile = 'firm';
+let currentRevFilter = 'all';
+let listSortAsc = true;
+
+function save() { localStorage.setItem('lawy_crm', JSON.stringify(state)); }
+
+function getC(field, fallback) {
+  if (!currentCust || !state.customers[currentCust]) return fallback;
+  return state.customers[currentCust][field] ?? fallback;
+}
+function setC(field, val) {
+  if (!currentCust) return;
+  if (!state.customers[currentCust]) state.customers[currentCust] = {};
+  state.customers[currentCust][field] = val;
+  save();
+}
+function saveField(field, val) { setC(field, val); updateHeader(); renderList(); }
+
+// ── Customer list ─────────────────────────────────────────────────────────────
+const SEG_LABELS = {firm:'Small firm', solo:'Solo practitioner', inhouse:'In-house team', adjacent:'Adjacent'};
+const STAGE_META = {
+  prospect:  {label:'Prospect',  color:'#185FA5'},
+  trial:     {label:'Trial',     color:'#854F0B'},
+  onboarding:{label:'Onboarding',color:'#534AB7'},
+  retained:  {label:'Retained',  color:'#0F6E56'},
+  champion:  {label:'Champion',  color:'#D4537E'}
+};
+
+function toggleListSort() {
+  listSortAsc = !listSortAsc;
+  document.getElementById('sort-btn').textContent = '↕ Sort: ' + (listSortAsc ? 'A–Z' : 'Z–A');
+  renderList();
+}
+
+function renderList() {
+  const q = (document.getElementById('list-search')?.value || '').toLowerCase();
+  const entries = Object.entries(state.customers).filter(([,c]) => {
+    if (!q) return true;
+    return (c.org||'').toLowerCase().includes(q) ||
+           (c.contact||'').toLowerCase().includes(q) ||
+           (c.practice||'').toLowerCase().includes(q);
+  }).sort((a,b) => {
+    const na = (a[1].org||'').toLowerCase();
+    const nb = (b[1].org||'').toLowerCase();
+    return listSortAsc ? na.localeCompare(nb) : nb.localeCompare(na);
+  });
+
+  const container = document.getElementById('cust-list-rows');
+  if (!container) return;
+
+  if (entries.length === 0) {
+    container.innerHTML = `<div class="cust-list-empty">${q ? 'No customers match that search.' : 'No customers yet. Click <strong>+ New customer</strong> to create the first record.'}</div>`;
+  } else {
+    container.innerHTML = entries.map(([id, c]) => {
+      const stage = c.stage || 'prospect';
+      const sm = STAGE_META[stage] || STAGE_META.prospect;
+      const isSelected = id === currentCust;
+      return `<div class="cust-list-row${isSelected?' selected':''}" onclick="openCustomer('${id}')">
+        <div>
+          <div class="cln-name">${c.org || '—'}</div>
+          <div class="cln-sub">${c.contact || ''}${c.role ? ' · ' + c.role : ''}</div>
+        </div>
+        <div class="cln-seg">${SEG_LABELS[c.seg] || c.seg || '—'}</div>
+        <div class="cln-region">${c.region || '—'}</div>
+        <div class="cln-stage">
+          <span class="cln-stage-dot" style="background:${sm.color}"></span>
+          <span style="color:${sm.color}">${sm.label}</span>
+        </div>
+        <div class="cln-arrow">→</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Summary counts
+  const counts = {};
+  Object.values(state.customers).forEach(c => { const s = c.stage||'prospect'; counts[s]=(counts[s]||0)+1; });
+  const total = Object.keys(state.customers).length;
+  let summaryHtml = `<div class="ls-item"><span class="ls-count">${total}</span> total</div>`;
+  Object.entries(STAGE_META).forEach(([key, sm]) => {
+    if (counts[key]) summaryHtml += `<div class="ls-item"><span class="ls-dot" style="background:${sm.color}"></span><span class="ls-count">${counts[key]}</span> ${sm.label.toLowerCase()}</div>`;
+  });
+  const el = document.getElementById('list-summary');
+  if (el) el.innerHTML = summaryHtml;
+}
+
+function backToList() {
+  currentCust = null;
+  document.getElementById('list-section').style.display = 'block';
+  document.getElementById('cust-bar').style.display = 'none';
+  document.getElementById('tabs-and-panels').style.display = 'none';
+  renderList();
+}
+
+function openCustomer(id) {
+  currentCust = id;
+  document.getElementById('list-section').style.display = 'none';
+  document.getElementById('cust-bar').style.display = 'block';
+  document.getElementById('tabs-and-panels').style.display = 'block';
+  loadCustomer();
+  // Default to profile tab
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('.tab[data-tab="profile"]').classList.add('active');
+  document.getElementById('tab-profile').classList.add('active');
+}
+
+// ── Customer management ───────────────────────────────────────────────────────
+function openNewModal() { document.getElementById('modal').classList.add('open'); document.getElementById('new-org').focus(); }
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+function createCustomer() {
+  const org = document.getElementById('new-org').value.trim();
+  const contact = document.getElementById('new-contact').value.trim();
+  if (!org) { alert('Organisation name is required'); return; }
+  const id = 'c_' + Date.now();
+  state.customers[id] = { org, contact, seg: document.getElementById('new-seg').value, region: document.getElementById('new-region').value, stage: 'prospect', created: new Date().toISOString() };
+  save();
+  renderList();
+  closeModal();
+  document.getElementById('new-org').value = '';
+  document.getElementById('new-contact').value = '';
+  openCustomer(id);
+}
+
+function deleteCustomer() {
+  if (!currentCust) return;
+  const name = state.customers[currentCust]?.org || 'this customer';
+  if (!confirm(`Delete the record for ${name}? This cannot be undone.`)) return;
+  delete state.customers[currentCust];
+  save();
+  backToList();
+}
+
+function loadCustomer() {
+  if (!currentCust || !state.customers[currentCust]) return;
+  const c = state.customers[currentCust];
+  const fields = ['org','contact','role','email','seg','region','practice','size','tools','source','pain','budget','notes'];
+  fields.forEach(f => { const el = document.getElementById('p-'+f); if (el) el.value = c[f] || ''; });
+  currentStageKey = c.stage || 'prospect';
+  updateHeader();
+  renderTalkingPoints();
+  renderStageContent();
+  renderHealth();
+  renderRevenue();
+}
+
+function updateHeader() {
+  if (!currentCust || !state.customers[currentCust]) return;
+  const c = state.customers[currentCust];
+  const stage = c.stage || 'prospect';
+  const sm = STAGE_META[stage] || STAGE_META.prospect;
+  document.getElementById('cust-stage-txt').textContent = sm.label;
+  const dot = document.getElementById('cust-dot');
+  dot.className = 'stage-dot ' + stage;
+  document.querySelectorAll('.j-stage').forEach(s => s.classList.remove('active'));
+  const active = document.querySelector(`.j-stage[data-stage="${stage}"]`);
+  if (active) active.classList.add('active');
+  // Update the top bar name
+  const nameEl = document.getElementById('cust-bar-name');
+  const metaEl = document.getElementById('cust-bar-meta');
+  if (nameEl) nameEl.textContent = c.org || '—';
+  if (metaEl) metaEl.textContent = [SEG_LABELS[c.seg], c.region, c.practice].filter(Boolean).join(' · ');
+}
+
+function updateSegmentUI() { renderTalkingPoints(); }
+
+// ── Tab switching ─────────────────────────────────────────────────────────────
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+// ── Talking points ─────────────────────────────────────────────────────────────
+function renderTalkingPoints() {
+  const seg = getC('seg', 'firm');
+  let html = '';
+  TALKING_POINTS.forEach(tp => {
+    const [bg, fg] = tp.color;
+    html += `<div class="tp-card">
+      <div class="tp-card-head">
+        <div class="tp-icon" style="background:${bg};color:${fg}">${tp.icon}</div>
+        <span class="tp-card-title">${tp.title}</span>
+      </div>
+      <div class="tp-card-body">${tp.body}</div>
+      <div class="tp-card-proof">→ ${tp.proof}</div>
+    </div>`;
+  });
+  document.getElementById('tp-grid').innerHTML = html;
+}
+
+// ── Journey & stage ───────────────────────────────────────────────────────────
+function setStage(s) {
+  currentStageKey = s;
+  setC('stage', s);
+  updateHeader();
+  renderStageContent();
+}
+
+function renderStageContent() {
+  const pb = STAGE_PLAYBOOK[currentStageKey];
+  if (!pb) return;
+  const stageColor = pb.color;
+  const checks = getC('stage_checks_' + currentStageKey, {});
+  const doneCount = Object.values(checks).filter(Boolean).length;
+  const totalChecks = pb.checks.length;
+  const pct = totalChecks ? Math.round(doneCount / totalChecks * 100) : 0;
+
+  let actionsHtml = pb.actions.map((a, i) => {
+    const [bg, fg] = a.color;
+    return `<div class="pb-card" id="pb-${i}">
+      <div class="pb-header" onclick="togglePb(${i})">
+        <div class="pb-icon" style="background:${bg};color:${fg}">${a.icon}</div>
+        <span class="pb-title">${a.title}</span>
+        <span class="pb-tag tag" style="background:${bg};color:${fg}">${a.tag}</span>
+        <span class="pb-chevron">▶</span>
+      </div>
+      <div class="pb-body">
+        <div class="pb-body-inner">
+          <div class="pb-row"><span class="pb-row-lbl">What to do</span><span class="pb-row-val">${a.what}</span></div>
+          <div class="pb-row"><span class="pb-row-lbl">Opening line</span><span class="pb-row-val" style="font-style:italic;color:var(--navy)">${a.lead}</span></div>
+          <div class="pb-proof"><strong>Proof point:</strong> ${a.proof}</div>
+          <div class="pb-objection"><strong>Objection:</strong> ${a.objection}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  let checksHtml = pb.checks.map((c, i) => {
+    const done = !!checks[i];
+    return `<div class="ck-item${done ? ' done' : ''}" onclick="toggleStageCheck(${i})">
+      <div class="ck-box"><svg class="ck-chk" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div>
+      <div class="ck-body"><div class="ck-text">${c}</div></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('stage-content').innerHTML = `
+    <div class="callout" style="border-left-color:${stageColor};background:${stageColor}15">
+      <strong>${pb.label} stage:</strong> ${pb.intro}
+    </div>
+    <div class="grid2" style="margin-bottom:1.25rem">
+      <div>
+        <div style="font-size:12px;font-weight:500;color:var(--light);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Playbook — how to engage</div>
+        <div class="playbook">${actionsHtml}</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:500;color:var(--light);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Stage checklist · ${pct}% done</div>
+        <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${stageColor}"></div></div><div class="prog-text">${doneCount} of ${totalChecks} actions completed for this stage</div></div>
+        <div class="ck-list">${checksHtml}</div>
+      </div>
+    </div>`;
+}
+
+function togglePb(i) {
+  const card = document.getElementById('pb-' + i);
+  card.classList.toggle('open');
+}
+
+function toggleStageCheck(i) {
+  const checks = getC('stage_checks_' + currentStageKey, {});
+  checks[i] = !checks[i];
+  setC('stage_checks_' + currentStageKey, checks);
+  renderStageContent();
+}
+
+// ── Health ────────────────────────────────────────────────────────────────────
+function setHealthProfile(p, btn) {
+  currentHealthProfile = p;
+  document.querySelectorAll('#tab-health .fp').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('health-result').style.display = 'none';
+  renderHealth();
+}
+
+function renderHealth() {
+  const secs = HEALTH_DATA[currentHealthProfile];
+  const stored = getC('health_' + currentHealthProfile, {});
+  let html = '', qi = 0;
+  secs.forEach(sec => {
+    html += `<div class="card" style="margin-bottom:10px"><div class="card-title">${sec.section}</div>`;
+    sec.qs.forEach(q => {
+      const cur = stored[qi];
+      html += `<div class="score-item"><div class="score-q">${q}</div><div class="score-opts">
+        ${[0,1,2].map(v => `<button class="sc-opt${cur===v?' sel-'+v:''}" onclick="setHealthScore(${qi},${v})">${v}</button>`).join('')}
+      </div></div>`;
+      qi++;
+    });
+    html += '</div>';
+  });
+  document.getElementById('health-body').innerHTML = html;
+  calcHealth();
+}
+
+function setHealthScore(idx, val) {
+  const stored = getC('health_' + currentHealthProfile, {});
+  stored[idx] = val;
+  setC('health_' + currentHealthProfile, stored);
+  renderHealth();
+}
+
+function calcHealth() {
+  const secs = HEALTH_DATA[currentHealthProfile];
+  const total = secs.reduce((a, s) => a + s.qs.length, 0);
+  const stored = getC('health_' + currentHealthProfile, {});
+  const answered = Object.keys(stored).length;
+  const sum = Object.values(stored).reduce((a, b) => a + b, 0);
+  const strong = Object.values(stored).filter(v => v === 2).length;
+  const partial = Object.values(stored).filter(v => v === 1).length;
+  const gap = Object.values(stored).filter(v => v === 0).length;
+  const pct = total ? Math.round(sum / (total * 2) * 100) : 0;
+  document.getElementById('h-score').textContent = answered > 0 ? pct + '%' : '—';
+  document.getElementById('h-green').textContent = answered > 0 ? strong : '—';
+  document.getElementById('h-amber').textContent = answered > 0 ? partial : '—';
+  document.getElementById('h-red').textContent = answered > 0 ? gap : '—';
+  if (answered < total) { document.getElementById('health-result').style.display = 'none'; return; }
+  const labelObj = RESULT_LABELS.find(l => pct >= l.min && pct <= l.max) || RESULT_LABELS[0];
+  let qi = 0, bd = '';
+  secs.forEach(sec => {
+    const ss = sec.qs.reduce((a, _, i) => a + (stored[qi + i] || 0), 0);
+    const sm = sec.qs.length * 2;
+    bd += `<div><div class="rb-lbl">${sec.section}</div><div class="rb-val">${ss}/${sm}</div></div>`;
+    qi += sec.qs.length;
+  });
+  document.getElementById('hr-score').textContent = sum;
+  document.getElementById('hr-max').textContent = '/ ' + (total * 2);
+  document.getElementById('hr-pct').textContent = '(' + pct + '%)';
+  document.getElementById('hr-label').textContent = labelObj.text;
+  document.getElementById('hr-bd').innerHTML = bd;
+  document.getElementById('health-result').style.display = 'block';
+}
+
+// ── Revenue ───────────────────────────────────────────────────────────────────
+function setRevF(f, btn) {
+  currentRevFilter = f;
+  document.querySelectorAll('#tab-revenue .fp').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderRevenue();
+}
+
+function renderRevenue() {
+  const data = currentRevFilter === 'all' ? REV_DATA : REV_DATA.filter(r => r.priority === currentRevFilter);
+  let html = '';
+  data.forEach(r => {
+    const bc = r.priority === 'high' ? 'pri-high' : 'pri-med';
+    const bt = r.priority === 'high' ? 'High priority' : 'Medium priority';
+    html += `<div class="rev-card">
+      <div class="rev-head"><span class="rev-title">${r.title}</span><span class="pri-badge ${bc}">${bt}</span></div>
+      <div class="rev-grid">
+        <div><div class="rev-lbl">Trigger signal</div><div class="rev-val">${r.trigger}</div></div>
+        <div><div class="rev-lbl">Action</div><div class="rev-val">${r.action}</div></div>
+        <div><div class="rev-lbl">Target</div><div class="rev-val">${r.segment}</div></div>
+      </div>
+      <div class="rev-foot"><strong>ARR impact:</strong> ${r.arr} · ${r.note}</div>
+    </div>`;
+  });
+  document.getElementById('rev-list').innerHTML = html;
+}
+
+// ── Reset ─────────────────────────────────────────────────────────────────────
+function resetAll() {
+  if (!confirm('Delete all customer records? This cannot be undone.')) return;
+  state = { customers: {} };
+  save();
+  currentCust = null;
+  backToList();
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+renderList();
+renderRevenue();
+// Start on list view
+document.getElementById('tabs-and-panels').style.display = 'none';
+document.getElementById('cust-bar').style.display = 'none';
+</script>
+</body>
+</html>
